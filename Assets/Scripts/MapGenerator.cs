@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using Unity.VisualScripting;
-using UnityEditor;
-using UnityEditor.U2D.Aseprite;
 using UnityEngine;
 using static UnityEngine.Rendering.DebugUI.Table;
 
@@ -17,14 +15,6 @@ public enum CellType
 
 public class MapGenerator : MonoBehaviour
 {
-
-    private enum Dir
-    {
-        Up,
-        Down,
-        Left,
-        Right
-    }
 
     Cell[,] cellGrid;
 
@@ -255,25 +245,6 @@ public class MapGenerator : MonoBehaviour
                 switch (cellGrid[row, col].type)
                 {
                     case CellType.House:
-                        //Quaternion houseRotation = Quaternion.identity;
-                        //Dir dir = DetermineHouseRotation(col, row);
-
-                        //switch (dir) // 지금은 방향으로 해놓고 나중에 피리팹별 적용하기
-                        //{
-                        //    case Dir.Up:
-                        //        houseRotation = Quaternion.identity;
-                        //        break;
-                        //    case Dir.Down:
-                        //        houseRotation = Quaternion.Euler(0, 0, 180);
-                        //        break;
-                        //    case Dir.Right:
-                        //        houseRotation = Quaternion.Euler(0, 0, -90);
-                        //        break;
-                        //    case Dir.Left:
-                        //        houseRotation = Quaternion.Euler(0, 0, 90);
-                        //        break;
-                        //}
-                        //Instantiate(housePrefab, pos, houseRotation);
                         Instantiate(housePrefab, pos, Quaternion.identity);
                         break;
 
@@ -687,66 +658,5 @@ public class MapGenerator : MonoBehaviour
         return cellGrid[y, x].type == CellType.Road;
     }
 
-    private bool IsHouse(int x, int y)
-    {
-        if (x < 0 || x >= mapWidth || y < 0 || y >= mapHeight)
-        {
-            return false;
-        }
-        return cellGrid[y, x].type == CellType.House;
-    }
-
-    private Dir DetermineHouseRotation(int x, int y)
-    {
-        bool isUpRoad = IsRoad(x, y + 1);
-        bool isDownRoad = IsRoad(x, y - 1);
-        bool isRightRoad = IsRoad(x + 1, y);
-        bool isLeftRoad = IsRoad(x - 1, y);
-
-        bool isUpHouse = IsHouse(x, y + 1);
-        bool isDownHouse = IsHouse(x, y - 1);
-        bool isRightHouse = IsHouse(x + 1, y);
-        bool isLeftHouse = IsHouse(x - 1, y);
-
-        int howManyRoadsAroundHouse = (isUpRoad ? 1 : 0) + (isDownRoad ? 1 : 0) + (isRightRoad ? 1 : 0) + (isLeftRoad ? 1 : 0);
-
-        if (howManyRoadsAroundHouse == 1)
-        {
-            if (isUpRoad) return Dir.Up;
-            if (isDownRoad) return Dir.Down;
-            if (isRightRoad) return Dir.Right;
-            if (isLeftRoad) return Dir.Left;
-        }
-
-        else if (howManyRoadsAroundHouse > 1)
-        {
-            // 가중치 : Up > Down > Left >= Right
-            if (isDownRoad) return Dir.Down; // 2d 게임 특성상 아래쪽 가중치
-            if (isUpRoad) return Dir.Up;
-            if (isLeftRoad && isRightRoad)
-            {
-                return (Random.value > 0.5f) ? Dir.Left : Dir.Right;
-            }
-            if (isLeftRoad) return Dir.Left;
-            if (isRightRoad) return Dir.Right;
-        }
-
-        // house 끼리 마주보지 않게
-        if (isUpHouse) return Dir.Down;
-        if (isDownHouse) return Dir.Up;
-        if (isRightHouse) return Dir.Left;
-        if (isLeftHouse) return Dir.Right;
-
-        // 4방향이 모두 집인 경우
-        if (isUpHouse && isRightHouse && isLeftHouse && isDownHouse)
-        {
-            return Dir.Down; //////////////////사방이 막혔을때 다른 프리팹 적용
-        }
-
-        // Road, House로도 감싸지지 않은 경우
-        return Dir.Down; ////////////////// 아무것도 없을때 다른 프리팹 적용
-
-
-    }
 }
 
