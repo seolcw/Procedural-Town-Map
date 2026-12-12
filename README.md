@@ -1,6 +1,6 @@
 # Procedural Town Map
 
-A Unity practice project that generates a small 2D town on a 30 x 30 grid, with a player and a cat that move along the generated roads. Made as a study for a cat-catching game.
+A Unity practice project that generates a small 2D town on a 30 x 30 grid. A cat wanders along the generated roads, and the player walks them with a stick that points at the mouse. Made as a study for a cat-catching game.
 
 Unity 6 (6000.0.56f1), C#
 
@@ -16,9 +16,10 @@ Unity 6 (6000.0.56f1), C#
 | Script | What it does |
 |---|---|
 | [MapGenerator](Assets/Scripts/MapGenerator.cs) | All of the steps above |
-| [CatAI](Assets/Scripts/CatAI.cs) | Wanders along roads and only turns back at a dead end |
-| [PlayerController](Assets/Scripts/PlayerController.cs) | Player movement on the map |
-| [Cell](Assets/Scripts/Cell.cs), [HouseBlock](Assets/Scripts/HouseBlock.cs), [DecoBlock](Assets/Scripts/DecoBlock.cs) | Grid data |
+| [CatAI](Assets/Scripts/CatAI.cs) | Coroutine that picks a random neighboring road cell and only turns back at a dead end |
+| [PlayerController](Assets/Scripts/PlayerController.cs) | Keyboard movement, limited to road cells |
+| [CatStickController](Assets/Scripts/CatStickController.cs) | Keeps the stick beside the player, pointing at the mouse |
+| [Cell](Assets/Scripts/Cell.cs), [HouseBlock](Assets/Scripts/HouseBlock.cs), [DecoBlock](Assets/Scripts/DecoBlock.cs) | Grid cell and block data |
 
 ## About this repository
 
